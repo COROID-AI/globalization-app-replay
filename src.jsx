@@ -178,9 +178,9 @@ function Booking() {
         >
           <h2>{t("summary")}</h2>
           <p id="count">
-            {t(market.plural.select(seats.length) === "one" ? "countOne" : "countOther", {
+            <bdi dir="ltr">{t(market.plural.select(seats.length) === "one" ? "countOne" : "countOther", {
               count: seats.length,
-            })}
+            })}</bdi>
           </p>
           <p id="selection">
             {seats.length ? <bdi dir="ltr">{seats.join(", ")}</bdi> : t("emptySelection")}
@@ -207,7 +207,7 @@ function Booking() {
           />
           <div className="bill">
             <b>{t("total")}</b>
-            <output id="total">{market.price.format(seats.length * market.fare)}</output>
+            <output id="total"><bdi dir="ltr">{market.price.format(seats.length * market.fare)}</bdi></output>
           </div>
           <button id="hold">{t("hold")}</button>
           <p role="status" id="status">

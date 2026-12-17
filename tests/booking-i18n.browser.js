@@ -69,7 +69,7 @@
     const pageOverflow = root.scrollWidth - root.clientWidth;
     const layoutSelectors = [
       "header", "#locale", "h1", "#route", "#when", ".boat", ".row", ".seat", ".legend", "form", "form h2",
-      "#selection", "#passenger-hint", "#postal-hint", ".bill", "#total", "#hold", "#status",
+      "#count", "#selection", "#passenger-hint", "#postal-hint", ".bill", "#total", "#hold", "#status",
     ];
     const controls = [...document.querySelectorAll(layoutSelectors.join(", "))];
     const overflow = Math.max(...controls.map((node) => node.scrollWidth - node.clientWidth));
@@ -83,6 +83,8 @@
       "Seat map order changed");
     assertReadingOrder("#route", state);
     assertReadingOrder("#when", state);
+    assertReadingOrder("#count", state);
+    assertReadingOrder("#total", state);
 
     samples.push({ state, direction, pageOverflow, overflow });
   }
@@ -154,6 +156,9 @@
   equal(text("#status"), "", "Seat edit clears feedback");
   equal(element("#A1").getAttribute("aria-pressed"), "true", "Seat pressed state");
   const one = summary(chosen.slice(0, 1));
+  root.dir = "rtl";
+  measure("rtl", "one seat");
+  root.dir = "ltr";
   await click("#A2");
   const many = summary(chosen.slice(0, 2));
   equal(zero, many, "Zero count form");
