@@ -137,7 +137,7 @@ function Booking() {
           arrival: isolate("Gull Island"),
         })}</bdi>
       </p>
-      <time id="when" dateTime={departureTime}>
+      <time id="when" dateTime={departureTime} dir="ltr">
         {market.departure.format(departureDate)}
       </time>
       <div className="layout">

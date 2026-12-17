@@ -41,11 +41,34 @@
     equal(value, expected, "Catalogue mismatch: " + key);
   }
 
+  function assertReadingOrder(selector, state) {
+    const target = element(selector);
+    const lineHeight = parseFloat(getComputedStyle(target).lineHeight);
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    const positions = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      for (const token of node.textContent.matchAll(/\p{L}+|\p{N}+/gu)) {
+        const range = new Range();
+        range.setStart(node, token.index);
+        range.setEnd(node, token.index + token[0].length);
+        const { left, top } = range.getClientRects()[0];
+        positions.push({ left, top });
+      }
+    }
+    assert(positions.every(({ left, top }, index) => {
+      if (index === 0) return true;
+      const previous = positions[index - 1];
+      const lineOffset = top - previous.top;
+      return lineOffset >= lineHeight / 2 || (Math.abs(lineOffset) < lineHeight / 2 && left > previous.left);
+    }), "Localized reading order changed for " + selector + ": " + state);
+  }
+
   function measure(direction, state) {
     equal(getComputedStyle(root).direction, direction, "Document direction");
     const pageOverflow = root.scrollWidth - root.clientWidth;
     const layoutSelectors = [
-      "header", "#locale", "h1", "#route", ".boat", ".row", ".seat", ".legend", "form", "form h2",
+      "header", "#locale", "h1", "#route", "#when", ".boat", ".row", ".seat", ".legend", "form", "form h2",
       "#selection", "#passenger-hint", "#postal-hint", ".bill", "#total", "#hold", "#status",
     ];
     const controls = [...document.querySelectorAll(layoutSelectors.join(", "))];
@@ -58,26 +81,8 @@
     }), "Clipped control: " + state);
     assert(element("#A1").getBoundingClientRect().left < element("#A4").getBoundingClientRect().left,
       "Seat map order changed");
-    const route = element("#route");
-    const lineHeight = parseFloat(getComputedStyle(route).lineHeight);
-    const walker = document.createTreeWalker(route, NodeFilter.SHOW_TEXT);
-    const words = [];
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      for (const word of node.textContent.matchAll(/\p{L}+/gu)) {
-        const range = new Range();
-        range.setStart(node, word.index);
-        range.setEnd(node, word.index + word[0].length);
-        const { left, top } = range.getClientRects()[0];
-        words.push({ left, top });
-      }
-    }
-    assert(words.every(({ left, top }, index) => {
-      if (index === 0) return true;
-      const previous = words[index - 1];
-      const lineOffset = top - previous.top;
-      return lineOffset >= lineHeight / 2 || (Math.abs(lineOffset) < lineHeight / 2 && left > previous.left);
-    }), "Localized route reading order changed: " + state);
+    assertReadingOrder("#route", state);
+    assertReadingOrder("#when", state);
 
     samples.push({ state, direction, pageOverflow, overflow });
   }
