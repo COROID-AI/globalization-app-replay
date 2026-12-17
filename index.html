@@ -1,10 +1,40 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en-US" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Northwake | Book a crossing</title>
+    <title>Northwake</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      .language-control select {
+        max-inline-size: 100%;
+        border: 1px solid #7996a3;
+        border-radius: 7px;
+        padding: 6px 8px;
+        background: white;
+        color: inherit;
+        font: inherit;
+      }
+      .language-control select:focus-visible {
+        outline: 3px solid #b34413;
+        outline-offset: 3px;
+      }
+      .language-control,
+      .layout > * {
+        min-inline-size: 0;
+      }
+      .field-hint {
+        display: block;
+        margin-block-end: 5px;
+      }
+      form h2 {
+        font-size: clamp(20px, 6.25vw, 24px);
+        overflow-wrap: anywhere;
+      }
+      #status {
+        overflow-wrap: anywhere;
+      }
+    </style>
     <script defer src="dist/app.js"></script>
   </head>
   <body>

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sourceLocale": "en-US",
+  "targetLocales": [
+    "sv-SE",
+    "ja-JP"
+  ],
+  "derivedLocales": [],
+  "catalogs": [
+    {
+      "id": "booking",
+      "format": "icu-json",
+      "source": "locales/{locale}.json",
+      "keyStyle": "flat"
+    }
+  ],
+  "cacheDirectory": "tmp/i18n-cache",
+  "context": "Northwake is a fictional passenger ferry booking demo. Use concise, natural UI copy. Keep named placeholders and operational facts intact. In route, the placeholders are the stop names Harbor Point and Gull Island in departure and arrival order. In countOne and countOther, use the natural counted-seat phrase for the target language, without forcing a singular/plural distinction when the language does not have one. The hold is a ten-minute demo reservation.",
+  "protectedTerms": [
+    "globalization-app-replay",
+    "Northwake",
+    "NW-204"
+  ],
+  "localeInstructions": {},
+  "world": {
+    "formatter": "Intl.NumberFormat and Intl.DateTimeFormat with the reader's locale",
+    "translate": [
+      "t"
+    ]
+  },
+  "cli": {
+    "version": "1.24.0",
+    "sha256": "df0bc221dca7ae90336abf3621746f579bcf8540e07f47b99b56b35d0d4c0c48"
+  }
+}
