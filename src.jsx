@@ -196,7 +196,9 @@ function Booking() {
             dir="auto"
           />
           <label htmlFor="postal">{t("postal")}</label>
-          <small className="field-hint" id="postal-hint">{t("postalHint", postalExamples)}</small>
+          <small className="field-hint" id="postal-hint">
+            <bdi dir="ltr">{t("postalHint", postalExamples)}</bdi>
+          </small>
           <input
             id="postal"
             name="postal"
@@ -211,7 +213,7 @@ function Booking() {
           </div>
           <button id="hold">{t("hold")}</button>
           <p role="status" id="status">
-            {message && t(message.key, message.values)}
+            {message && <bdi dir="ltr">{t(message.key, message.values)}</bdi>}
           </p>
           <small>{t("demo")}</small>
         </form>

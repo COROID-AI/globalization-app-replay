@@ -41,14 +41,14 @@
     equal(value, expected, "Catalogue mismatch: " + key);
   }
 
-  function assertReadingOrder(selector, state) {
+  function assertReadingOrder(selector, state, pattern = /\p{L}+|\p{N}+/gu) {
     const target = element(selector);
     const lineHeight = parseFloat(getComputedStyle(target).lineHeight);
     const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
     const positions = [];
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      for (const token of node.textContent.matchAll(/\p{L}+|\p{N}+/gu)) {
+      for (const token of node.textContent.matchAll(pattern)) {
         const range = new Range();
         range.setStart(node, token.index);
         range.setEnd(node, token.index + token[0].length);
@@ -200,6 +200,16 @@
   const confirmed = text("#status");
   assert(confirmed.includes(name) && confirmed.includes(number.format(10)), "Hold confirmation details");
   message(confirmed, "confirmed", { name, minutes: number.format(10) });
+
+  if (locale === "sv-SE") {
+    const state = "Swedish confirmation";
+    const sentenceTokens = /[\p{L}\p{M}]+|\p{N}+|\p{P}/gu;
+    root.dir = "rtl";
+    measure("rtl", state);
+    assertReadingOrder("#postal-hint", state, sentenceTokens);
+    assertReadingOrder("#status", state, sentenceTokens);
+    root.dir = "ltr";
+  }
 
   const other = locale === "ja-JP" ? "sv-SE" : "ja-JP";
   selector.focus();
