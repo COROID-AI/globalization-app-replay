@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import english from "./locales/en-US.json";
 import swedish from "./locales/sv-SE.json";
 import japanese from "./locales/ja-JP.json";
+import japaneseFont from "./fonts/northwake-japanese.woff2" with { type: "bytes" };
 
 const deck = Array.from("ABCDEF", (row) => [1, 2, 3, 4].map((n) => row + n));
 const taken = new Set(["A3", "B1", "D2", "D3", "F4"]);
@@ -216,4 +217,6 @@ function Booking() {
     </>
   );
 }
+// Noto Sans JP Regular, subset to common Japanese characters. See fonts/OFL.txt.
+document.fonts.add(new FontFace("Northwake Japanese", japaneseFont));
 createRoot(document.getElementById("root")).render(<Booking />);
