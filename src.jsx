@@ -186,7 +186,9 @@ function Booking() {
             {seats.length ? <bdi dir="ltr">{seats.join(", ")}</bdi> : t("emptySelection")}
           </p>
           <label htmlFor="passenger">{t("passenger")}</label>
-          <small className="field-hint" id="passenger-hint">{t("passengerHint")}</small>
+          <small className="field-hint" id="passenger-hint">
+            <bdi dir="ltr">{t("passengerHint")}</bdi>
+          </small>
           <input
             id="passenger"
             name="passenger"
@@ -215,7 +217,7 @@ function Booking() {
           <p role="status" id="status">
             {message && <bdi dir="ltr">{t(message.key, message.values)}</bdi>}
           </p>
-          <small>{t("demo")}</small>
+          <small><bdi dir="ltr">{t("demo")}</bdi></small>
         </form>
       </div>
     </>

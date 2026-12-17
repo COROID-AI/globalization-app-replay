@@ -206,8 +206,10 @@
     const sentenceTokens = /[\p{L}\p{M}]+|\p{N}+|\p{P}/gu;
     root.dir = "rtl";
     measure("rtl", state);
+    assertReadingOrder("#passenger-hint", state, sentenceTokens);
     assertReadingOrder("#postal-hint", state, sentenceTokens);
     assertReadingOrder("#status", state, sentenceTokens);
+    assertReadingOrder("form > small:last-child", state, sentenceTokens);
     root.dir = "ltr";
   }
 
