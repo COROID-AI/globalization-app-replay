@@ -131,10 +131,12 @@ function Booking() {
         </div>
       </header>
       <h1>{t("heading")}</h1>
-      <p id="route">{t("route", {
-        departure: isolate("Harbor Point"),
-        arrival: isolate("Gull Island"),
-      })}</p>
+      <p id="route">
+        <bdi dir="ltr">{t("route", {
+          departure: isolate("Harbor Point"),
+          arrival: isolate("Gull Island"),
+        })}</bdi>
+      </p>
       <time id="when" dateTime={departureTime}>
         {market.departure.format(departureDate)}
       </time>

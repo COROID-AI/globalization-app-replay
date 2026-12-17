@@ -58,6 +58,27 @@
     }), "Clipped control: " + state);
     assert(element("#A1").getBoundingClientRect().left < element("#A4").getBoundingClientRect().left,
       "Seat map order changed");
+    const route = element("#route");
+    const lineHeight = parseFloat(getComputedStyle(route).lineHeight);
+    const walker = document.createTreeWalker(route, NodeFilter.SHOW_TEXT);
+    const words = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      for (const word of node.textContent.matchAll(/\p{L}+/gu)) {
+        const range = new Range();
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        const { left, top } = range.getClientRects()[0];
+        words.push({ left, top });
+      }
+    }
+    assert(words.every(({ left, top }, index) => {
+      if (index === 0) return true;
+      const previous = words[index - 1];
+      const lineOffset = top - previous.top;
+      return lineOffset >= lineHeight / 2 || (Math.abs(lineOffset) < lineHeight / 2 && left > previous.left);
+    }), "Localized route reading order changed: " + state);
+
     samples.push({ state, direction, pageOverflow, overflow });
   }
 
