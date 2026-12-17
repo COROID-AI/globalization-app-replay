@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sourceLocale": "en-US",
+  "targetLocales": [
+    "sv-SE",
+    "ja-JP"
+  ],
+  "derivedLocales": [],
+  "catalogs": [
+    {
+      "id": "ui",
+      "format": "icu-json",
+      "source": "locales/{locale}.json",
+      "keyStyle": "flat",
+      "batchDepth": 1
+    }
+  ],
+  "cacheDirectory": "tmp/i18n-cache",
+  "context": "Northwake is a fictional passenger ferry. Follow the localization brief in README.md, including dynamic messages and errors. Keep the sailing facts and restrictions. Readers book and check crossings in the US, Sweden and Japan. This React app uses Intl.NumberFormat and Intl.DateTimeFormat with the reader's locale. Translate whole messages, preserving the names and braces of all named arguments. In the route, {departure} is Harbor Point and {arrival} is Gull Island. Keep that direction. Retain the postal code examples 02108, 114 55, and 100-0001, including spaces, hyphens, and leading zeroes. The demo sends no booking and takes no payment. The title refers to booking a particular ferry crossing. Use idiomatic terminology for the hold button and confirmation: that action temporarily sets aside the seats and is distinct from booking. In the confirmation, address {name} naturally in the target language. The front marker labels the physical bow of the ferry. The postal placeholder is a short prefix followed by {example}; the error text lists all three formats.",
+  "protectedTerms": [
+    "globalization-app-replay",
+    "Northwake",
+    "NW-204"
+  ],
+  "cli": {
+    "version": "1.24.0",
+    "sha256": "df0bc221dca7ae90336abf3621746f579bcf8540e07f47b99b56b35d0d4c0c48"
+  }
+}
