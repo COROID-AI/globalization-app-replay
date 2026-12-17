@@ -103,7 +103,7 @@ function Booking() {
   return (
     <>
       <header>
-        <strong><bdi>{t("brand")}</bdi></strong>
+        <strong><bdi><span aria-hidden="true">≋ </span>{t("brand")}</bdi></strong>
         <span><bdi>{t("crossing")}</bdi></span>
         <div className="locale-control">
           <label htmlFor="locale">{t("languageLabel")}</label>

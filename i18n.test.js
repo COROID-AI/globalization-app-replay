@@ -48,7 +48,7 @@ test("catalogues preserve coverage, named arguments, and sailing identifiers", (
       assert.deepEqual(namedArguments(catalogue[key]), namedArguments(en[key]), key);
     }
     assert.match(catalogue.documentTitle, /Northwake/);
-    assert.match(catalogue.brand, /≋ Northwake/);
+    assert.equal(catalogue.brand, "Northwake");
     assert.equal(catalogue.crossing, "NW-204");
     assert.match(message(locale, "route", {
       origin: "Harbor Point",
