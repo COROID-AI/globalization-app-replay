@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sourceLocale": "en-US",
+  "targetLocales": [
+    "sv-SE",
+    "ja-JP"
+  ],
+  "derivedLocales": [],
+  "catalogs": [
+    {
+      "id": "booking",
+      "format": "icu-json",
+      "source": "locales/{locale}.json",
+      "keyStyle": "flat",
+      "instructions": "This is a fictional ferry seat reservation demo. Use the local term for a postal code. The app supplies local postal examples and inserts both port names unchanged. The hold lasts only the stated number of minutes and takes no payment. Translate seat states as compact labels and keep all named placeholders. For the hold action, use an idiomatic short UI label for temporarily reserving seats, as distinct from completing a booking."
+    }
+  ],
+  "cacheDirectory": "tmp/coroid-i18n-cache",
+  "protectedTerms": [
+    "globalization-app-replay",
+    "Northwake",
+    "NW-204"
+  ],
+  "localeInstructions": {},
+  "world": {
+    "formatter": "Intl.NumberFormat and Intl.DateTimeFormat with the reader's locale"
+  },
+  "suggestions": {
+    "app": "project-70a4f4b6-26ad-4b15-a4d0-e739ffd7c986"
+  },
+  "cli": {
+    "version": "1.24.2",
+    "sha256": "33d07384c9455d0ceb2ede16bf052b370db026462c220d03494c9014a5e84cc8"
+  }
+}
