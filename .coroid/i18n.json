@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sourceLocale": "en-US",
+  "targetLocales": [
+    "sv-SE",
+    "ja-JP"
+  ],
+  "catalogs": [
+    {
+      "id": "booking",
+      "format": "i18next-json",
+      "source": "locales/{locale}.json",
+      "keyStyle": "flat",
+      "instructions": "Copy for a fictional ferry seat reservation demo. Preserve named placeholders and operational facts. The route runs from {{origin}} to {{destination}}, in that order. The postal example and fixed fare vary by market. The hold lasts the supplied number of minutes and takes no payment."
+    }
+  ],
+  "cacheDirectory": "tmp/i18n-cache",
+  "protectedTerms": [
+    "globalization-app-replay",
+    "Northwake",
+    "NW-204"
+  ],
+  "world": {
+    "formatter": "Intl.NumberFormat and Intl.DateTimeFormat with the reader's locale"
+  },
+  "suggestions": {
+    "app": "project-70a4f4b6-26ad-4b15-a4d0-e739ffd7c986"
+  },
+  "cli": {
+    "version": "1.24.2",
+    "sha256": "33d07384c9455d0ceb2ede16bf052b370db026462c220d03494c9014a5e84cc8"
+  }
+}

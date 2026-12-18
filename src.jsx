@@ -1,46 +1,105 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import {
+  departure,
+  formatCount,
+  formatDeparture,
+  formatFare,
+  formatMessage,
+  formatNumber,
+  isolate,
+  locales,
+  postalExample,
+  readLocale,
+  validPassenger,
+  validPostal,
+} from "./i18n.js";
+
 const deck = Array.from("ABCDEF", (row) => [1, 2, 3, 4].map((n) => row + n));
 const taken = new Set(["A3", "B1", "D2", "D3", "F4"]);
+const seatLimit = 6;
+const holdMinutes = 10;
+
 function Booking() {
+  const [locale, setLocale] = useState(() => readLocale(location.search));
   const [seats, select] = useState([]);
-  const [message, notify] = useState("");
+  const [status, notify] = useState(null);
+  const composing = useRef(false);
+  const message = (key, values) => formatMessage(locale, key, values);
+  const title = message("title");
+  const example = isolate(postalExample(locale));
+  const languageNames = new Intl.DisplayNames(locale, { type: "language", languageDisplay: "standard" });
+
+  useEffect(() => {
+    const restoreLocale = () => setLocale(readLocale(location.search));
+    window.addEventListener("popstate", restoreLocale);
+    return () => window.removeEventListener("popstate", restoreLocale);
+  }, []);
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = title;
+  }, [locale, title]);
+
+  function changeLocale(event) {
+    const nextLocale = event.target.value;
+    const url = new URL(location.href);
+    url.searchParams.set("locale", nextLocale);
+    history.pushState(null, "", url);
+    setLocale(nextLocale);
+  }
+
   function toggle(seat) {
-    notify("");
+    notify(null);
     if (seats.includes(seat)) select(seats.filter((id) => id !== seat));
-    else if (seats.length < 6) select([...seats, seat]);
-    else notify("You can reserve up to 6 seats.");
+    else if (seats.length < seatLimit) select([...seats, seat]);
+    else notify({ key: "seatLimit" });
   }
-  function confirm(e) {
-    e.preventDefault();
-    const data = new FormData(e.target);
+
+  function guardComposingEnter(event) {
+    const native = event.nativeEvent;
+    const enter = event.key === "Enter" || event.code === "Enter" || event.code === "NumpadEnter";
+    if (enter && (composing.current || native.isComposing || native.keyCode === 229)) {
+      event.preventDefault();
+    }
+  }
+
+  function confirm(event) {
+    event.preventDefault();
+    if (composing.current) return;
+    const data = new FormData(event.currentTarget);
     const name = data.get("passenger").trim();
-    if (!seats.length) return notify("Select at least one seat.");
-    if (!/^[A-Za-z .'-]+$/.test(name))
-      return notify("Enter a valid passenger name.");
-    if (!/^\d{5}$/.test(data.get("postal")))
-      return notify("Enter a five-digit ZIP code.");
-    notify("Thank you, " + name + ". Your seats are held for 10 minutes.");
+    if (!seats.length) return notify({ key: "seatRequired" });
+    if (!validPassenger(name)) return notify({ key: "nameInvalid" });
+    if (!validPostal(locale, data.get("postal"))) return notify({ key: "postalInvalid" });
+    notify({ key: "confirmed", name });
   }
+
   return (
     <>
       <header>
-        <strong>≋ Northwake</strong>
-        <span>NW-204</span>
+        <strong><bdi>{message("brand")}</bdi></strong>
+        <span><bdi>{message("crossing")}</bdi></span>
+        <div className="locale-control">
+          <label htmlFor="locale">{message("language")}</label>
+          <select id="locale" value={locale} onChange={changeLocale}>
+            {locales.map((option) => (
+              <option key={option} value={option}>
+                {languageNames.of(option)}
+              </option>
+            ))}
+          </select>
+        </div>
       </header>
-      <h1>Choose your seats</h1>
-      <p id="route">Harbor Point to Gull Island</p>
-      <time id="when">
-        {new Date("2027-03-28T15:30:00Z").toLocaleString("en-US", {
-          timeZone: "America/New_York",
-          dateStyle: "medium",
-          timeStyle: "short",
-        })}
-      </time>
+      <h1>{message("heading")}</h1>
+      <p id="route" dir="auto">
+        {message("route", { origin: isolate("Harbor Point"), destination: isolate("Gull Island") })}
+      </p>
+      <time id="when" dateTime={departure} dir="auto">{formatDeparture(locale)}</time>
       <div className="layout">
-        <section aria-label="Passenger deck">
+        <section aria-label={message("deck")}>
           <div className="boat">
-            <p>Front of ferry</p>
+            <p>{message("front")}</p>
             {deck.map((row) => (
               <div className="row" key={row[0]}>
                 {row.map((seat) => (
@@ -48,58 +107,72 @@ function Booking() {
                     type="button"
                     className="seat"
                     id={seat}
-                    aria-label={"Seat " + seat}
+                    aria-label={message("seat", { seatId: seat })}
                     key={seat}
                     disabled={taken.has(seat)}
                     aria-pressed={seats.includes(seat)}
                     onClick={() => toggle(seat)}
                   >
-                    {seat}
+                    <bdi>{seat}</bdi>
                   </button>
                 ))}
               </div>
             ))}
           </div>
           <div className="legend">
-            <span>Available</span>
-            <span>Selected</span>
-            <span>Taken</span>
+            <span>{message("available")}</span>
+            <span>{message("selected")}</span>
+            <span>{message("taken")}</span>
           </div>
         </section>
-        <form onSubmit={confirm} onChange={() => notify("")}>
-          <h2>Trip summary</h2>
-          <p id="count">
-            {seats.length}
-            {seats.length === 1 ? " seat" : " seats"}
+        <form
+          onSubmit={confirm}
+          onChange={() => notify(null)}
+          onCompositionStart={() => { composing.current = true; }}
+          onCompositionEnd={() => { composing.current = false; }}
+          onKeyDownCapture={guardComposingEnter}
+        >
+          <h2>{message("summary")}</h2>
+          <p id="count"><bdi>{formatCount(locale, seats.length)}</bdi></p>
+          <p id="selection" dir="auto">
+            {seats.length
+              ? new Intl.ListFormat(locale).format(seats.map(isolate))
+              : message("emptySelection")}
           </p>
-          <p id="selection">
-            {seats.length ? seats.join(", ") : "No seats selected"}
-          </p>
-          <label htmlFor="passenger">Passenger name</label>
+          <label htmlFor="passenger">{message("passenger")}</label>
           <input
             id="passenger"
             name="passenger"
-            placeholder="Full name"
+            placeholder={message("passengerHint")}
             autoComplete="off"
+            dir="auto"
           />
-          <label htmlFor="postal">ZIP code</label>
+          <label htmlFor="postal">{message("postal")}</label>
           <input
             id="postal"
             name="postal"
-            placeholder="Five digits"
+            placeholder={message("postalHint", { example })}
             autoComplete="off"
+            dir="auto"
           />
           <div className="bill">
-            <b>Total</b>
-            <output id="total">
-              {"$" + (seats.length * 124.5).toFixed(2)}
-            </output>
+            <b>{message("total")}</b>
+            <output id="total" dir="ltr">{formatFare(locale, seats.length)}</output>
           </div>
-          <button id="hold">Hold seats</button>
+          <button type="submit" id="hold">{message("hold")}</button>
           <p role="status" id="status">
-            {message}
+            {status && (
+              <bdi>
+                {message(status.key, {
+                  example,
+                  limit: formatNumber(locale, seatLimit),
+                  minutes: formatNumber(locale, holdMinutes),
+                  name: isolate(status.name ?? ""),
+                })}
+              </bdi>
+            )}
           </p>
-          <small>Demo only. No payment is taken.</small>
+          <small dir="auto">{message("demo")}</small>
         </form>
       </div>
     </>
