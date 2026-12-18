@@ -78,7 +78,7 @@ function Booking() {
   return (
     <>
       <header>
-        <strong><bdi>{message("brand")}</bdi></strong>
+        <strong><bdi>≋ {message("brand")}</bdi></strong>
         <span><bdi>{message("crossing")}</bdi></span>
         <div className="locale-control">
           <label htmlFor="locale">{message("language")}</label>
